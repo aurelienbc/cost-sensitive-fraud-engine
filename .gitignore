@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+data/raw/
+data/processed/
+mlruns/
+mlartifacts/
+*.pkl
+*.joblib
+.env
+.DS_Store
