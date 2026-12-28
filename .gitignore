@@ -12,3 +12,4 @@ mlartifacts/
 *.joblib
 .env
 .DS_Store
+*.egg-info/
