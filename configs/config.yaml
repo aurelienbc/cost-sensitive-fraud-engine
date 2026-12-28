@@ -9,6 +9,7 @@ split:
   train_ratio: 0.70
   val_ratio: 0.15
   test_ratio: 0.15
+  embargo_days: 7.0
 
 costs:
   fn_fixed_cost: 50.0

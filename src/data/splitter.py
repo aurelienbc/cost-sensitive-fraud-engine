@@ -58,19 +58,27 @@ def temporal_train_val_test_split(
 
     t_train_end = ordered[time_col].iloc[train_idx - 1]
     t_val_end = ordered[time_col].iloc[val_idx - 1]
+    embargo_seconds = split_cfg.embargo_days * 86_400
 
     train_df = ordered[ordered[time_col] <= t_train_end].copy().reset_index(drop=True)
     val_df = (
-        ordered[(ordered[time_col] > t_train_end) & (ordered[time_col] <= t_val_end)]
+        ordered[
+            (ordered[time_col] > t_train_end + embargo_seconds)
+            & (ordered[time_col] <= t_val_end)
+        ]
         .copy()
         .reset_index(drop=True)
     )
-    test_df = ordered[ordered[time_col] > t_val_end].copy().reset_index(drop=True)
+    test_df = (
+        ordered[ordered[time_col] > t_val_end + embargo_seconds]
+        .copy()
+        .reset_index(drop=True)
+    )
 
     if train_df.empty or val_df.empty or test_df.empty:
         raise ValueError(
             "Cannot create strictly non-overlapping temporal splits: "
-            "too many tied timestamps at split boundaries"
+            "embargo gap too large or too many tied timestamps at split boundaries"
         )
 
     return TemporalSplit(train=train_df, val=val_df, test=test_df)

@@ -13,7 +13,7 @@ class SplitConfig:
     train_ratio: float
     val_ratio: float
     test_ratio: float
-
+    embargo_days: float = 0.0
 
 @dataclass(frozen=True)
 class CostConfig:
@@ -43,7 +43,10 @@ def load_config(path: Path | str = DEFAULT_CONFIG_PATH) -> ProjectConfig:
     total_ratio = split.train_ratio + split.val_ratio + split.test_ratio
     if abs(total_ratio - 1.0) > 1e-6:
         raise ValueError(f"Split ratios must sum to 1.0, got {total_ratio:.4f}")
-
+    
+    if split.embargo_days < 0:
+        raise ValueError(f"embargo_days must be >= 0, got {split.embargo_days}")
+    
     costs = CostConfig(**raw["costs"])
     if costs.manual_review_cost <= 0 or costs.fp_block_cost <= 0:
         raise ValueError("Operational costs must be strictly positive")
