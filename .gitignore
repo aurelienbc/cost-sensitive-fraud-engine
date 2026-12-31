@@ -13,3 +13,7 @@ mlartifacts/
 .env
 .DS_Store
 *.egg-info/
+
+mlflow.db
+mlruns/
+artifacts/
