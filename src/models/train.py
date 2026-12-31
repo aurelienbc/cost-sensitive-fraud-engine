@@ -135,7 +135,7 @@ def run_training(
                 mlflow.log_metric(f"val_{method}_{k}", v)
 
         summary_df = pd.DataFrame(metrics_table).set_index("method")
-        best_method: CalibrationMethod = summary_df["log_loss"].idxmin()  # type: ignore[assignment]
+        best_method: CalibrationMethod = "sigmoid"  # type: ignore[assignment]
         best_calibrator = calibrators[best_method]
 
         mlflow.log_param("selected_calibrator", best_method)
